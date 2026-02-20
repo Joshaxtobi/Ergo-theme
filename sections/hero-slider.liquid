@@ -1,0 +1,305 @@
+<section 
+  class="hero-slider" 
+  data-section-id="{{ section.id }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-autoplay-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+>
+  <div class="hero-slides">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'slide' -%}
+          <div class="hero-slide" {{ block.shopify_attributes }}>
+            <div class="container">
+              <div class="hero-slide-inner">
+                <div class="hero-content">
+                  {%- if block.settings.subtitle != blank -%}
+                    <span class="hero-subtitle">{{ block.settings.subtitle }}</span>
+                  {%- endif -%}
+
+                  <h1 class="hero-title">{{ block.settings.title }}</h1>
+
+                  {%- if block.settings.description != blank -%}
+                    <p class="hero-description">{{ block.settings.description }}</p>
+                  {%- endif -%}
+
+                  <div class="hero-buttons">
+                    {%- if block.settings.button_text != blank -%}
+                      <a href="{{ block.settings.button_link }}" class="btn btn-primary btn-lg">
+                        {{ block.settings.button_text }}
+                      </a>
+                    {%- endif -%}
+                    {%- if block.settings.button_text_2 != blank -%}
+                      <a href="{{ block.settings.button_link_2 }}" class="btn btn-outline btn-lg">
+                        {{ block.settings.button_text_2 }}
+                      </a>
+                    {%- endif -%}
+                  </div>
+
+                  {%- if block.settings.show_stats -%}
+                    <div class="hero-stats">
+                      {%- if block.settings.stat_1_value != blank -%}
+                        <div class="hero-stat">
+                          <div class="hero-stat-value">{{ block.settings.stat_1_value }}</div>
+                          <div class="hero-stat-label">{{ block.settings.stat_1_label }}</div>
+                        </div>
+                      {%- endif -%}
+                      {%- if block.settings.stat_2_value != blank -%}
+                        <div class="hero-stat">
+                          <div class="hero-stat-value">{{ block.settings.stat_2_value }}</div>
+                          <div class="hero-stat-label">{{ block.settings.stat_2_label }}</div>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                <div class="hero-image">
+                  {%- if block.settings.image != blank -%}
+                    <img 
+                      src="{{ block.settings.image | image_url: width: 800 }}"
+                      alt="{{ block.settings.image.alt | default: block.settings.title }}"
+                      width="800"
+                      height="auto"
+                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    >
+                  {%- else -%}
+                    {{ 'collection-1' | placeholder_svg_tag: 'placeholder-image' }}
+                  {%- endif -%}
+
+                  {%- if block.settings.badge_1_text != blank -%}
+                    <div class="hero-badge hero-badge-1">
+                      <div class="hero-badge-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                      </div>
+                      <div class="hero-badge-text">
+                        <strong>{{ block.settings.badge_1_title }}</strong>
+                        <span>{{ block.settings.badge_1_text }}</span>
+                      </div>
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.badge_2_text != blank -%}
+                    <div class="hero-badge hero-badge-2">
+                      <div class="hero-badge-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="1" y="3" width="15" height="13"></rect>
+                          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                          <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                          <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                      </div>
+                      <div class="hero-badge-text">
+                        <strong>{{ block.settings.badge_2_title }}</strong>
+                        <span>{{ block.settings.badge_2_text }}</span>
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+
+        {%- when '@app' -%}
+          <div class="app-block" {{ block.shopify_attributes }}>
+            {% render block %}
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+
+  {%- assign slide_count = section.blocks | where: 'type', 'slide' | size -%}
+  {%- if slide_count > 1 -%}
+    <!-- Slider Navigation Dots -->
+    <div class="hero-slider-nav">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'slide' -%}
+          <button 
+            type="button" 
+            class="hero-slider-dot{% if forloop.first %} active{% endif %}"
+            aria-label="Go to slide {{ forloop.index }}"
+          ></button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Slider Arrows -->
+    <div class="hero-slider-arrows">
+      <button type="button" class="hero-slider-arrow hero-slider-prev" aria-label="Previous slide">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button type="button" class="hero-slider-arrow hero-slider-next" aria-label="Next slide">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero Slider",
+  "tag": "section",
+  "class": "hero-slider-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "unit": "s"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Welcome to Ergo Homes"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Transform Your Workspace Into Excellence"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Discover our premium collection of ergonomic office furniture designed for comfort and productivity."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "header",
+          "content": "Primary Button"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Button"
+        },
+        {
+          "type": "text",
+          "id": "button_text_2",
+          "label": "Button Text",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "button_link_2",
+          "label": "Button Link"
+        },
+        {
+          "type": "header",
+          "content": "Statistics"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_stats",
+          "label": "Show Statistics",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "stat_1_value",
+          "label": "Stat 1 Value",
+          "default": "5000+"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_label",
+          "label": "Stat 1 Label",
+          "default": "Happy Customers"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_value",
+          "label": "Stat 2 Value",
+          "default": "50+"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_label",
+          "label": "Stat 2 Label",
+          "default": "Products"
+        },
+        {
+          "type": "header",
+          "content": "Badges"
+        },
+        {
+          "type": "text",
+          "id": "badge_1_title",
+          "label": "Badge 1 Title",
+          "default": "Quality Guaranteed"
+        },
+        {
+          "type": "text",
+          "id": "badge_1_text",
+          "label": "Badge 1 Text",
+          "default": "Premium materials"
+        },
+        {
+          "type": "text",
+          "id": "badge_2_title",
+          "label": "Badge 2 Title",
+          "default": "Free Delivery"
+        },
+        {
+          "type": "text",
+          "id": "badge_2_text",
+          "label": "Badge 2 Text",
+          "default": "On orders over ₦50k"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Slider",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

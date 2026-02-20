@@ -1,0 +1,168 @@
+{% comment %}
+  Collection Sidebar with Search and Navigation
+  Displays a filterable list of collections based on a customizable menu
+  Configure the menu in Navigation settings or theme customizer
+{% endcomment %}
+
+{%- liquid
+  assign sidebar_menu = section.settings.sidebar_menu
+  assign show_all_collections = section.settings.show_all_collections
+  assign show_search = section.settings.show_search
+-%}
+
+<aside class="collection-sidebar" id="collectionSidebar">
+  <div class="collection-sidebar-header">
+    <h3>{{ section.settings.sidebar_title | default: 'Browse Collections' }}</h3>
+    <button class="sidebar-close" aria-label="Close sidebar" onclick="toggleSidebar()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  {%- comment -%} Search Form {%- endcomment -%}
+  {%- if show_search -%}
+    <div class="collection-search">
+      <form action="{{ routes.search_url }}" method="get" role="search">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input 
+            type="search" 
+            name="q" 
+            placeholder="{{ section.settings.search_placeholder | default: 'Search products...' }}" 
+            class="search-input"
+            value="{{ search.terms | escape }}"
+          >
+          <input type="hidden" name="type" value="product">
+          {%- if collection -%}
+            <input type="hidden" name="collection" value="{{ collection.handle }}">
+          {%- endif -%}
+        </div>
+      </form>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Collections Navigation {%- endcomment -%}
+  <nav class="collection-nav" aria-label="Product collections">
+    <h4 class="collection-nav-title">{{ section.settings.categories_title | default: 'Categories' }}</h4>
+    
+    {%- comment -%} All Products Link {%- endcomment -%}
+    {%- if show_all_collections -%}
+      <a 
+        href="{{ routes.all_products_url }}" 
+        class="collection-nav-item {% unless collection %}active{% endunless %}"
+      >
+        <span class="collection-nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </span>
+        <span class="collection-nav-label">All Products</span>
+      </a>
+    {%- endif -%}
+
+    {%- comment -%} Custom Menu Navigation {%- endcomment -%}
+    {%- if sidebar_menu != blank and linklists[sidebar_menu].links.size > 0 -%}
+      {%- for link in linklists[sidebar_menu].links -%}
+        <div class="collection-group">
+          {%- comment -%} Parent Link {%- endcomment -%}
+          <a 
+            href="{{ link.url }}" 
+            class="collection-nav-item parent {% if link.active or link.current %}active{% endif %}"
+          >
+            <span class="collection-nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              </svg>
+            </span>
+            <span class="collection-nav-label">{{ link.title }}</span>
+            {%- if link.type == 'collection_link' -%}
+              <span class="collection-count">{{ link.object.all_products_count }}</span>
+            {%- endif -%}
+          </a>
+
+          {%- comment -%} Child Links (Sub-categories) {%- endcomment -%}
+          {%- if link.links.size > 0 -%}
+            <div class="collection-children">
+              {%- for child_link in link.links -%}
+                <a 
+                  href="{{ child_link.url }}" 
+                  class="collection-nav-item child {% if child_link.active or child_link.current %}active{% endif %}"
+                >
+                  <span class="collection-nav-label">{{ child_link.title }}</span>
+                  {%- if child_link.type == 'collection_link' -%}
+                    <span class="collection-count">{{ child_link.object.all_products_count }}</span>
+                  {%- endif -%}
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} Fallback: Show all collections if no menu is configured {%- endcomment -%}
+      {%- for coll in collections -%}
+        {%- if coll.all_products_count > 0 -%}
+          <a 
+            href="{{ coll.url }}" 
+            class="collection-nav-item {% if collection.handle == coll.handle %}active{% endif %}"
+          >
+            <span class="collection-nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              </svg>
+            </span>
+            <span class="collection-nav-label">{{ coll.title }}</span>
+            <span class="collection-count">{{ coll.all_products_count }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </nav>
+</aside>
+
+{%- comment -%} Mobile Sidebar Toggle Button {%- endcomment -%}
+<button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle filters">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <line x1="4" y1="21" x2="4" y2="14"></line>
+    <line x1="4" y1="10" x2="4" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="12"></line>
+    <line x1="12" y1="8" x2="12" y2="3"></line>
+    <line x1="20" y1="21" x2="20" y2="16"></line>
+    <line x1="20" y1="12" x2="20" y2="3"></line>
+    <line x1="1" y1="14" x2="7" y2="14"></line>
+    <line x1="9" y1="8" x2="15" y2="8"></line>
+    <line x1="17" y1="16" x2="23" y2="16"></line>
+  </svg>
+  <span>Filters</span>
+</button>
+
+<script src="{{ 'sidebar-accordion.js' | asset_url }}" defer></script>
+
+<script>
+  function toggleSidebar() {
+    const sidebar = document.getElementById('collectionSidebar');
+    sidebar.classList.toggle('is-open');
+    document.body.classList.toggle('sidebar-open');
+  }
+
+  // Close sidebar when clicking outside on mobile
+  document.addEventListener('click', function(event) {
+    const sidebar = document.getElementById('collectionSidebar');
+    const toggleBtn = document.querySelector('.sidebar-toggle');
+    
+    if (window.innerWidth <= 992 && 
+        sidebar.classList.contains('is-open') && 
+        !sidebar.contains(event.target) && 
+        !toggleBtn.contains(event.target)) {
+      toggleSidebar();
+    }
+  });
+</script>

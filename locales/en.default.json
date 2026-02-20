@@ -1,0 +1,78 @@
+{
+    "general": {
+        "404": "Page not found",
+        "search": "Search",
+        "cart": "Cart",
+        "menu": "Menu",
+        "close": "Close"
+    },
+    "header": {
+        "menu": "Menu",
+        "cart_count": {
+            "one": "{{ count }} item",
+            "other": "{{ count }} items"
+        }
+    },
+    "products": {
+        "product": {
+            "add_to_cart": "Add to Cart",
+            "sold_out": "Sold Out",
+            "unavailable": "Unavailable",
+            "price": "Price",
+            "sale_price": "Sale price",
+            "compare_at_price": "Compare at price",
+            "quantity": "Quantity",
+            "view_product": "View Product"
+        }
+    },
+    "collections": {
+        "general": {
+            "all_products": "All Products",
+            "no_products": "No products found",
+            "filter": "Filter",
+            "sort": "Sort"
+        }
+    },
+    "cart": {
+        "general": {
+            "title": "Your Cart",
+            "empty": "Your cart is empty",
+            "continue_shopping": "Continue Shopping",
+            "subtotal": "Subtotal",
+            "checkout": "Checkout",
+            "remove": "Remove",
+            "update": "Update"
+        }
+    },
+    "sections": {
+        "hero": {
+            "shop_now": "Shop Now",
+            "learn_more": "Learn More"
+        },
+        "featured_products": {
+            "view_all": "View All Products"
+        },
+        "testimonials": {
+            "title": "What Our Customers Say"
+        },
+        "newsletter": {
+            "placeholder": "Enter your email",
+            "subscribe": "Subscribe"
+        }
+    },
+    "accessibility": {
+        "skip_to_content": "Skip to content",
+        "close": "Close",
+        "loading": "Loading"
+    },
+    "contact": {
+        "form": {
+            "name": "Name",
+            "email": "Email",
+            "phone": "Phone Number",
+            "message": "Message",
+            "send": "Send Message",
+            "post_success": "Thanks for contacting us. We'll get back to you as soon as possible."
+        }
+    }
+}

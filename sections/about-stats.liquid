@@ -1,0 +1,185 @@
+<section class="about-stats section-padding" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-content">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="hero-subtitle">{{ section.settings.subtitle }}</span>
+        {%- endif -%}
+        
+        <h2>{{ section.settings.title }}</h2>
+        
+        <p>{{ section.settings.description }}</p>
+
+        <div class="stats-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'stat' -%}
+              <div class="stat-item" {{ block.shopify_attributes }}>
+                <div class="stat-value">{{ block.settings.value }}</div>
+                <div class="stat-label">{{ block.settings.label }}</div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if section.settings.button_text != blank -%}
+          <a href="{{ section.settings.button_link }}" class="btn btn-primary" style="margin-top: 2rem;">
+            {{ section.settings.button_text }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="about-image">
+        {%- if section.settings.image != blank -%}
+          <img 
+            src="{{ section.settings.image | image_url: width: 800 }}"
+            alt="{{ section.settings.image.alt | default: section.settings.title }}"
+            width="800"
+            height="auto"
+            loading="lazy"
+          >
+        {%- else -%}
+          {{ 'collection-2' | placeholder_svg_tag: 'placeholder-image' }}
+        {%- endif -%}
+
+        {%- if section.settings.badge_value != blank -%}
+          <div class="about-image-badge">
+            <strong>{{ section.settings.badge_value }}</strong>
+            <span>{{ section.settings.badge_label }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} App blocks {%- endcomment -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}
+        <div class="app-block" {{ block.shopify_attributes }}>
+          {% render block %}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Stats",
+  "tag": "section",
+  "class": "about-stats-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "About Us"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Redefining Workspace Solutions in Nigeria"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "We are Nigeria's leading provider of premium ergonomic office furniture. Our mission is to help businesses and individuals create comfortable, productive workspaces that inspire excellence."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_value",
+      "label": "Badge Value",
+      "default": "5000+"
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Badge Label",
+      "default": "Satisfied Customers"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Learn More About Us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistic",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "5+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Years Experience"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Stats",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "value": "5+",
+            "label": "Years Experience"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "36",
+            "label": "States Covered"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "Quality Assured"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "24/7",
+            "label": "Customer Support"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

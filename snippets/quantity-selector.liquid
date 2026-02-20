@@ -1,0 +1,134 @@
+{%- comment -%}
+  Quantity Selector Component
+  Reusable quantity input with +/- buttons
+{%- endcomment -%}
+
+{%- liquid
+  assign qty_id = qty_id | default: 'quantity'
+  assign qty_value = qty_value | default: 1
+  assign qty_min = qty_min | default: 1
+  assign qty_max = qty_max | default: 99
+-%}
+
+<div class="quantity-selector">
+  <button 
+    type="button" 
+    class="quantity-btn quantity-minus"
+    aria-label="Decrease quantity"
+    data-qty-change="-1"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
+  
+  <input 
+    type="number"
+    id="{{ qty_id }}"
+    name="{{ qty_name | default: 'quantity' }}"
+    class="quantity-input"
+    value="{{ qty_value }}"
+    min="{{ qty_min }}"
+    max="{{ qty_max }}"
+    aria-label="Quantity"
+  >
+  
+  <button 
+    type="button" 
+    class="quantity-btn quantity-plus"
+    aria-label="Increase quantity"
+    data-qty-change="1"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
+</div>
+
+<script>
+  // Quantity selector functionality
+  document.querySelectorAll('.quantity-selector').forEach(selector => {
+    const input = selector.querySelector('.quantity-input');
+    const minusBtn = selector.querySelector('.quantity-minus');
+    const plusBtn = selector.querySelector('.quantity-plus');
+    
+    const updateQuantity = (change) => {
+      const currentValue = parseInt(input.value) || 1;
+      const min = parseInt(input.min) || 1;
+      const max = parseInt(input.max) || 99;
+      const newValue = Math.max(min, Math.min(max, currentValue + change));
+      
+      input.value = newValue;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    
+    minusBtn.addEventListener('click', () => updateQuantity(-1));
+    plusBtn.addEventListener('click', () => updateQuantity(1));
+    
+    // Validate input on change
+    input.addEventListener('change', () => {
+      const value = parseInt(input.value) || 1;
+      const min = parseInt(input.min) || 1;
+      const max = parseInt(input.max) || 99;
+      input.value = Math.max(min, Math.min(max, value));
+    });
+  });
+</script>
+
+<style>
+.quantity-selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #DDD;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.quantity-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--color-background-alt, #F8F9FA);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.quantity-btn:hover {
+  background: var(--color-primary);
+}
+
+.quantity-btn:hover svg {
+  color: #FFFFFF;
+}
+
+.quantity-btn svg {
+  color: var(--color-secondary);
+  transition: color 0.2s ease;
+}
+
+.quantity-input {
+  width: 50px;
+  height: 36px;
+  border: none;
+  border-left: 1px solid #DDD;
+  border-right: 1px solid #DDD;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  -moz-appearance: textfield;
+}
+
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.quantity-input:focus {
+  outline: none;
+}
+</style>

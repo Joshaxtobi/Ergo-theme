@@ -1,0 +1,26 @@
+{
+    "sections": {
+        "main-product": {
+            "type": "main-product",
+            "settings": {
+                "show_vendor": true,
+                "enable_sticky_gallery": true
+            }
+        },
+        "related-products": {
+            "type": "featured-products",
+            "settings": {
+                "title": "You May Also Like",
+                "description": "Products similar to what you're viewing",
+                "products_to_show": 4,
+                "show_vendor": false,
+                "show_navigation": false,
+                "show_view_all": false
+            }
+        }
+    },
+    "order": [
+        "main-product",
+        "related-products"
+    ]
+}

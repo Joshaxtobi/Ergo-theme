@@ -1,0 +1,103 @@
+{%- comment -%}
+  Product Card Snippet
+  
+  Accepts:
+  - product: {Object} Shopify product object
+  - show_vendor: {Boolean} Show vendor name
+  - show_secondary_image: {Boolean} Show second image on hover
+  - lazy_load: {Boolean} Lazy load images (default: true)
+{%- endcomment -%}
+
+{%- assign show_vendor = show_vendor | default: false -%}
+{%- assign show_secondary_image = show_secondary_image | default: settings.product_show_secondary_image -%}
+{%- assign lazy_load = lazy_load | default: true -%}
+
+<article class="product-card">
+  <a href="{{ product.url }}" class="product-card-link">
+    <div class="product-card-media">
+      {%- if product.featured_media -%}
+        <img 
+          src="{{ product.featured_media | image_url: width: 400 }}"
+          alt="{{ product.featured_media.alt | default: product.title | escape }}"
+          width="400"
+          height="400"
+          loading="{% if lazy_load %}lazy{% else %}eager{% endif %}"
+          class="product-card-image"
+        >
+        
+        {%- if show_secondary_image and product.media.size > 1 -%}
+          <img 
+            src="{{ product.media[1] | image_url: width: 400 }}"
+            alt="{{ product.media[1].alt | default: product.title | escape }}"
+            width="400"
+            height="400"
+            loading="lazy"
+            class="product-card-image product-card-image--secondary"
+          >
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-image' }}
+      {%- endif -%}
+
+      {%- if product.available == false -%}
+        <span class="product-card-badge sold-out">Sold Out</span>
+      {%- elsif product.compare_at_price > product.price -%}
+        {%- assign savings = product.compare_at_price | minus: product.price -%}
+        {%- assign savings_percent = savings | times: 100 | divided_by: product.compare_at_price -%}
+        <span class="product-card-badge sale">-{{ savings_percent }}%</span>
+      {%- endif -%}
+
+      <div class="product-card-actions">
+        <button 
+          type="button" 
+          class="product-card-action" 
+          aria-label="Quick view"
+          data-quick-view="{{ product.handle }}"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+        <button 
+          type="button" 
+          class="product-card-action" 
+          aria-label="Add to wishlist"
+          data-wishlist-add="{{ product.handle }}"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="product-card-info">
+      {%- if show_vendor and product.vendor -%}
+        <p class="product-card-vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+
+      <h3 class="product-card-title">{{ product.title }}</h3>
+
+      <div class="product-card-price">
+        {%- if product.available == false -%}
+          <span class="product-card-sold-out">{{ 'products.product.sold_out' | t }}</span>
+        {%- elsif product.price_varies -%}
+          <span class="price">From {{ product.price_min | money }}</span>
+        {%- else -%}
+          <span class="price">{{ product.price | money }}</span>
+          {%- if product.compare_at_price > product.price -%}
+            <span class="compare-price">{{ product.compare_at_price | money }}</span>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      {%- if settings.product_show_rating -%}
+        <div class="product-card-rating" data-product-rating="{{ product.handle }}">
+          {%- comment -%} Rating will be populated by reviews app {%- endcomment -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </a>
+
+</article>

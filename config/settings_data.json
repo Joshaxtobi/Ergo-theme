@@ -1,0 +1,32 @@
+{
+    "current": {
+        "color_primary": "#00B67A",
+        "color_primary_dark": "#009966",
+        "color_secondary": "#1A1A2E",
+        "color_background": "#FFFFFF",
+        "color_background_alt": "#F8F9FA",
+        "color_text": "#333333",
+        "color_text_light": "#666666",
+        "font_heading": "poppins_n6",
+        "font_body": "inter_n4",
+        "font_body_size": 16,
+        "logo_width": 150,
+        "logo_text": "Ergo Homes",
+        "cart_type": "drawer",
+        "cart_show_vendor": false,
+        "product_show_vendor": false,
+        "product_show_rating": true,
+        "product_show_secondary_image": true,
+        "sections": {
+            "header": {
+                "type": "header",
+                "settings": {}
+            },
+            "footer": {
+                "type": "footer",
+                "settings": {}
+            }
+        },
+        "content_for_index": []
+    }
+}

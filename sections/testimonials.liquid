@@ -1,0 +1,164 @@
+<section class="testimonials section-padding" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ section.settings.title }}</h2>
+      {%- if section.settings.description != blank -%}
+        <p>{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="testimonials-grid">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'testimonial' -%}
+            <div class="testimonial-card" {{ block.shopify_attributes }}>
+              <div class="testimonial-quote">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+              </div>
+
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  {%- if block.settings.avatar != blank -%}
+                    <img 
+                      src="{{ block.settings.avatar | image_url: width: 100 }}"
+                      alt="{{ block.settings.name }}"
+                      width="50"
+                      height="50"
+                      loading="lazy"
+                    >
+                  {%- else -%}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ddd">
+                      <circle cx="12" cy="12" r="12"/>
+                      <circle cx="12" cy="9" r="4" fill="#fff"/>
+                      <path d="M12 14c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4z" fill="#fff"/>
+                    </svg>
+                  {%- endif -%}
+                </div>
+                <div class="testimonial-author">
+                  <h4>{{ block.settings.name }}</h4>
+                  <span>{{ block.settings.role }}</span>
+                </div>
+              </div>
+
+              <div class="testimonial-rating">
+                {%- for i in (1..5) -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{% if i <= block.settings.rating %}currentColor{% else %}#ddd{% endif %}">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                {%- endfor -%}
+              </div>
+
+              <p class="testimonial-content">{{ block.settings.content }}</p>
+            </div>
+
+          {%- when '@app' -%}
+            <div class="app-block" {{ block.shopify_attributes }}>
+              {% render block %}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "testimonials-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "What Our Customers Say"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Read what our satisfied customers have to say about us"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Customer Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name",
+          "default": "John Doe"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role/Company",
+          "default": "CEO, Company Inc."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "Testimonial Text",
+          "default": "The ergonomic chair I purchased has completely transformed my work experience. The quality is exceptional and the support team was incredibly helpful throughout the process."
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Adebayo Johnson",
+            "role": "CEO, TechStart Lagos",
+            "rating": 5,
+            "content": "The ergonomic chair I purchased has completely transformed my work experience. The quality is exceptional and the delivery was prompt."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Chioma Okonkwo",
+            "role": "Freelance Designer",
+            "rating": 5,
+            "content": "I've been using their standing desk for 6 months now. It's incredibly sturdy and the customer service is top-notch!"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Ibrahim Musa",
+            "role": "Office Manager, FinCorp",
+            "rating": 5,
+            "content": "We furnished our entire office with Ergo Homes products. The team helped us with planning and the installation was seamless."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

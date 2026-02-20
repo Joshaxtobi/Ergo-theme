@@ -1,0 +1,150 @@
+{%- comment -%}
+  Cart Discount Component
+  Allows customers to apply discount codes
+{%- endcomment -%}
+
+<div class="cart-discount">
+  <details class="cart-discount-details">
+    <summary class="cart-discount-summary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+      </svg>
+      <span>{{ 'cart.discount.title' | t | default: 'Have a discount code?' }}</span>
+    </summary>
+    
+    <div class="cart-discount-content">
+      <form action="{{ routes.cart_url }}" method="post" class="cart-discount-form">
+        <div class="cart-discount-input-group">
+          <input
+            type="text"
+            name="discount"
+            id="cart-discount-code"
+            class="cart-discount-input"
+            placeholder="{{ 'cart.discount.placeholder' | t | default: 'Enter discount code' }}"
+            value="{{ cart.cart_level_discount_applications[0].title }}"
+          >
+          <button type="submit" class="btn btn-secondary cart-discount-btn">
+            {{ 'cart.discount.apply' | t | default: 'Apply' }}
+          </button>
+        </div>
+      </form>
+
+      {%- if cart.cart_level_discount_applications.size > 0 -%}
+        <div class="cart-discount-applied">
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div class="cart-discount-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>{{ discount.title }}</span>
+              <span class="cart-discount-amount">-{{ discount.total_allocated_amount | money }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </details>
+</div>
+
+<style>
+.cart-discount {
+  margin: 1.5rem 0;
+}
+
+.cart-discount-details {
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cart-discount-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  background: var(--color-background);
+  transition: background 0.2s ease;
+  list-style: none;
+}
+
+.cart-discount-summary::-webkit-details-marker {
+  display: none;
+}
+
+.cart-discount-summary:hover {
+  background: var(--color-background-alt);
+}
+
+.cart-discount-summary svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.cart-discount-summary span {
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+
+.cart-discount-content {
+  padding: 1.25rem;
+  background: var(--color-background-alt);
+  border-top: 1px solid #E5E7EB;
+}
+
+.cart-discount-form {
+  margin-bottom: 1rem;
+}
+
+.cart-discount-input-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cart-discount-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #DDD;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  transition: border-color 0.2s ease;
+}
+
+.cart-discount-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 182, 122, 0.1);
+}
+
+.cart-discount-btn {
+  white-space: nowrap;
+  padding: 0.75rem 1.5rem;
+}
+
+.cart-discount-applied {
+  margin-top: 1rem;
+}
+
+.cart-discount-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 182, 122, 0.1);
+  border: 1px solid rgba(0, 182, 122, 0.3);
+  border-radius: 6px;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.cart-discount-tag svg {
+  color: var(--color-primary);
+}
+
+.cart-discount-amount {
+  margin-left: 0.25rem;
+  font-weight: 600;
+}
+</style>

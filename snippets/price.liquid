@@ -1,0 +1,69 @@
+{%- comment -%}
+  Price Display Component
+  Consistent price formatting with sale price support
+{%- endcomment -%}
+
+{%- liquid
+  assign product = product | default: nil
+  assign variant = variant | default: product.selected_or_first_available_variant
+  assign show_compare = show_compare | default: true
+-%}
+
+<div class="price-wrapper">
+  {%- if variant.compare_at_price > variant.price and show_compare -%}
+    <span class="price price--on-sale">
+      {{ variant.price | money }}
+    </span>
+    <span class="price price--compare">
+      {{ variant.compare_at_price | money }}
+    </span>
+    <span class="price-badge price-badge--sale">
+      Save {{ variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price }}%
+    </span>
+  {%- else -%}
+    <span class="price">
+      {{ variant.price | money }}
+    </span>
+  {%- endif -%}
+</div>
+
+<style>
+.price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.price--on-sale {
+  color: var(--color-primary);
+}
+
+.price--compare {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-text-light);
+  text-decoration: line-through;
+}
+
+.price-badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.price-badge--sale {
+  background: rgba(220, 38, 38, 0.1);
+  color: #DC2626;
+}
+</style>

@@ -1,0 +1,162 @@
+<section class="product-page" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="product-grid">
+      <!-- Product Gallery -->
+      <div class="product-gallery">
+        <div class="product-main-image">
+          {%- if product.featured_media -%}
+            <img 
+              src="{{ product.featured_media | image_url: width: 800 }}"
+              alt="{{ product.featured_media.alt | default: product.title | escape }}"
+              width="800"
+              height="auto"
+              id="ProductMainImage"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-image' }}
+          {%- endif -%}
+        </div>
+
+        {%- if product.media.size > 1 -%}
+          <div class="product-thumbnails">
+            {%- for media in product.media limit: 6 -%}
+              <button 
+                type="button"
+                class="product-thumbnail{% if forloop.first %} active{% endif %}"
+                data-media-id="{{ media.id }}"
+                data-media-src="{{ media | image_url: width: 800 }}"
+              >
+                <img 
+                  src="{{ media | image_url: width: 100 }}"
+                  alt="{{ media.alt | default: product.title | escape }}"
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                >
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        {%- if product.vendor -%}
+          <p class="product-vendor">{{ product.vendor }}</p>
+        {%- endif -%}
+
+        <h1>{{ product.title }}</h1>
+
+        <div class="product-price">
+          <span class="price">{{ product.price | money }}</span>
+          {%- if product.compare_at_price > product.price -%}
+            <span class="compare-price">{{ product.compare_at_price | money }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="product-description">
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+
+        <form 
+          action="{{ routes.cart_add_url }}" 
+          method="post" 
+          class="product-form"
+          data-variants="{{ product.variants | json | escape }}"
+        >
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            <div class="product-options">
+              {%- for option in product.options_with_values -%}
+                <div class="product-option">
+                  <label>{{ option.name }}</label>
+                  <div class="option-values">
+                    {%- for value in option.values -%}
+                      <button 
+                        type="button"
+                        class="option-value{% if option.selected_value == value %} selected{% endif %}"
+                        data-value="{{ value }}"
+                      >
+                        {{ value }}
+                      </button>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          <div class="product-quantity">
+            <label>{{ 'products.product.quantity' | t }}</label>
+            <div class="quantity-selector">
+              <button type="button" class="quantity-btn quantity-minus" aria-label="Decrease quantity">-</button>
+              <input 
+                type="number" 
+                name="quantity" 
+                class="quantity-input" 
+                value="1" 
+                min="1" 
+                max="{{ product.selected_or_first_available_variant.inventory_quantity | default: 99 }}"
+              >
+              <button type="button" class="quantity-btn quantity-plus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button 
+              type="submit" 
+              class="btn btn-primary btn-lg"
+              {% unless product.available %}disabled{% endunless %}
+            >
+              {%- if product.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </div>
+        </form>
+
+        {%- comment -%} App blocks for product page {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <div class="app-block" {{ block.shopify_attributes }}>
+                {% render block %}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Page",
+  "tag": "section",
+  "class": "product-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show Vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_gallery",
+      "label": "Sticky Gallery",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

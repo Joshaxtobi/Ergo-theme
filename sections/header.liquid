@@ -1,0 +1,180 @@
+<header class="site-header" data-section-id="{{ section.id }}" data-section-type="header">
+  <div class="container">
+    <div class="header-wrapper">
+      <!-- Logo -->
+      <a href="{{ routes.root_url }}" class="header-logo">
+        {%- if settings.logo != blank -%}
+          <img 
+            src="{{ settings.logo | image_url: width: settings.logo_width }}" 
+            alt="{{ shop.name }}"
+            width="{{ settings.logo_width }}"
+            height="auto"
+            loading="lazy"
+          >
+        {%- else -%}
+          <span class="header-logo-text">
+            {{ settings.logo_text | default: shop.name | split: ' ' | first }}<span>{{ settings.logo_text | default: shop.name | split: ' ' | last }}</span>
+          </span>
+        {%- endif -%}
+      </a>
+
+      <!-- Navigation -->
+      <nav class="header-nav" role="navigation" aria-label="Main navigation">
+        {%- for link in section.settings.menu.links -%}
+          <a 
+            href="{{ link.url }}" 
+            class="{% if link.active %}active{% endif %}"
+            {% if link.current %}aria-current="page"{% endif %}
+          >
+            {{ link.title }}
+          </a>
+        {%- endfor -%}
+      </nav>
+
+      <!-- Icons & Actions -->
+      <div class="header-icons">
+        <!-- Search -->
+        <button type="button" class="header-icon-btn" aria-label="{{ 'general.search' | t }}">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Account -->
+        <a href="{{ routes.account_url }}" class="header-icon-btn" aria-label="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+
+        <!-- Cart -->
+        <button type="button" class="header-icon-btn" data-cart-open aria-label="{{ 'general.cart' | t }}">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count" {% if cart.item_count == 0 %}style="display: none"{% endif %}>
+            {{ cart.item_count }}
+          </span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="header-icon-btn mobile-menu-toggle" aria-label="{{ 'general.menu' | t }}" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.show_announcement -%}
+    <div class="announcement-bar" style="background: {{ section.settings.announcement_bg }}; color: {{ section.settings.announcement_text_color }};">
+      <div class="container">
+        <p>{{ section.settings.announcement_text }}</p>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} App blocks support {%- endcomment -%}
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when '@app' -%}
+        <div class="app-block">
+          {% render block %}
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+</header>
+
+<!-- Cart Drawer -->
+<div class="cart-overlay" data-cart-close></div>
+<div class="cart-drawer">
+  <div class="cart-drawer-header">
+    <h3>{{ 'cart.general.title' | t }}</h3>
+    <button type="button" class="cart-drawer-close" data-cart-close aria-label="{{ 'general.close' | t }}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <div class="cart-drawer-body">
+    {%- if cart.item_count > 0 -%}
+      {%- for item in cart.items -%}
+        <div class="cart-item">
+          <div class="cart-item-image">
+            <img src="{{ item.image | image_url: width: 100 }}" alt="{{ item.title }}" loading="lazy">
+          </div>
+          <div class="cart-item-details">
+            <h4 class="cart-item-title">{{ item.product.title }}</h4>
+            <p class="cart-item-variant">{{ item.variant.title }}</p>
+            <p class="cart-item-price">{{ item.final_line_price | money }}</p>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <p class="cart-empty">{{ 'cart.general.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+  <div class="cart-drawer-footer">
+    <div class="cart-subtotal">
+      <span>{{ 'cart.general.subtotal' | t }}</span>
+      <strong>{{ cart.total_price | money }}</strong>
+    </div>
+    <a href="{{ routes.checkout_url }}" class="btn btn-primary">{{ 'cart.general.checkout' | t }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-section",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Announcement Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show Announcement Bar",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "Free shipping on orders over ₦50,000!"
+    },
+    {
+      "type": "color",
+      "id": "announcement_bg",
+      "label": "Announcement Background",
+      "default": "#00B67A"
+    },
+    {
+      "type": "color",
+      "id": "announcement_text_color",
+      "label": "Announcement Text Color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

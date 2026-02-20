@@ -1,0 +1,58 @@
+{%- comment -%}
+  Cart Note Component
+  Allows customers to add special instructions or notes to their order
+{%- endcomment -%}
+
+<div class="cart-note">
+  <label for="cart-note">
+    <strong>{{ 'cart.note.label' | t | default: 'Order Notes' }}</strong>
+  </label>
+  <p class="cart-note-description">
+    {{ 'cart.note.description' | t | default: 'Add special instructions for your order' }}
+  </p>
+  <textarea
+    id="cart-note"
+    name="note"
+    class="cart-note-textarea"
+    placeholder="{{ 'cart.note.placeholder' | t | default: 'How can we help you?' }}"
+    rows="3"
+  >{{ cart.note }}</textarea>
+</div>
+
+<style>
+.cart-note {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: var(--color-background-alt, #F8F9FA);
+  border-radius: 8px;
+}
+
+.cart-note label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-secondary);
+}
+
+.cart-note-description {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  margin-bottom: 0.75rem;
+}
+
+.cart-note-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #DDD;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.cart-note-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 182, 122, 0.1);
+}
+</style>

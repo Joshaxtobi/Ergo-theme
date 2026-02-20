@@ -1,0 +1,159 @@
+<section class="category-browse section-padding" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ section.settings.title }}</h2>
+      {%- if section.settings.description != blank -%}
+        <p>{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="category-grid">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'category' -%}
+            <a 
+              href="{{ block.settings.link | default: block.settings.collection.url }}" 
+              class="category-card"
+              {{ block.shopify_attributes }}
+            >
+              <div class="category-icon">
+                {%- if block.settings.image != blank -%}
+                  <img 
+                    src="{{ block.settings.image | image_url: width: 80 }}"
+                    alt="{{ block.settings.title }}"
+                    width="80"
+                    height="80"
+                    loading="lazy"
+                  >
+                {%- elsif block.settings.collection.featured_image != blank -%}
+                  <img 
+                    src="{{ block.settings.collection.featured_image | image_url: width: 80 }}"
+                    alt="{{ block.settings.title }}"
+                    width="80"
+                    height="80"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                {%- endif -%}
+              </div>
+              <h3>{{ block.settings.title | default: block.settings.collection.title }}</h3>
+              {%- if block.settings.subtitle != blank -%}
+                <p>{{ block.settings.subtitle }}</p>
+              {%- elsif block.settings.collection != blank -%}
+                <p>{{ block.settings.collection.products_count }} Products</p>
+              {%- endif -%}
+            </a>
+
+          {%- when '@app' -%}
+            <div class="app-block" {{ block.shopify_attributes }}>
+              {% render block %}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Browse by Category",
+  "tag": "section",
+  "class": "category-browse-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Browse by Category"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Find the perfect furniture for your workspace needs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom Title",
+          "info": "Leave blank to use collection title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Shop collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Icon/Image",
+          "info": "Leave blank to use collection image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom Link",
+          "info": "Leave blank to link to collection"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Browse by Category",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Gaming Chairs",
+            "subtitle": "Ergonomic & stylish"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Ergonomic Chairs",
+            "subtitle": "Maximum comfort"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Shared Office",
+            "subtitle": "Collaboration spaces"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Home Offices",
+            "subtitle": "Work from home"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

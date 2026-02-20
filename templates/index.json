@@ -1,0 +1,273 @@
+{
+    "sections": {
+        "hero-slider": {
+            "type": "hero-slider",
+            "blocks": {
+                "slide-1": {
+                    "type": "slide",
+                    "settings": {
+                        "subtitle": "Welcome to Ergo Homes",
+                        "title": "Transform Your Workspace Into Excellence",
+                        "description": "Discover our premium collection of ergonomic office furniture designed for comfort and productivity.",
+                        "button_text": "Shop Now",
+                        "button_link": "shopify://collections/all",
+                        "button_text_2": "Learn More",
+                        "button_link_2": "shopify://pages/about-us",
+                        "show_stats": true,
+                        "stat_1_value": "5000+",
+                        "stat_1_label": "Happy Customers",
+                        "stat_2_value": "50+",
+                        "stat_2_label": "Products",
+                        "badge_1_title": "Quality Guaranteed",
+                        "badge_1_text": "Premium materials",
+                        "badge_2_title": "Free Delivery",
+                        "badge_2_text": "On orders over ₦50k"
+                    }
+                }
+            },
+            "block_order": [
+                "slide-1"
+            ],
+            "settings": {
+                "autoplay": true,
+                "autoplay_speed": 5
+            }
+        },
+        "category-browse": {
+            "type": "category-browse",
+            "blocks": {
+                "cat-1": {
+                    "type": "category",
+                    "settings": {
+                        "title": "Gaming Chairs",
+                        "subtitle": "Ergonomic & stylish"
+                    }
+                },
+                "cat-2": {
+                    "type": "category",
+                    "settings": {
+                        "title": "Ergonomic Chairs",
+                        "subtitle": "Maximum comfort"
+                    }
+                },
+                "cat-3": {
+                    "type": "category",
+                    "settings": {
+                        "title": "Shared Office",
+                        "subtitle": "Collaboration spaces"
+                    }
+                },
+                "cat-4": {
+                    "type": "category",
+                    "settings": {
+                        "title": "Home Offices",
+                        "subtitle": "Work from home"
+                    }
+                }
+            },
+            "block_order": [
+                "cat-1",
+                "cat-2",
+                "cat-3",
+                "cat-4"
+            ],
+            "settings": {
+                "title": "Browse by Category",
+                "description": "Find the perfect furniture for your workspace needs"
+            }
+        },
+        "featured-products": {
+            "type": "featured-products",
+            "settings": {
+                "title": "Featured Products",
+                "description": "Discover our most popular workspace solutions",
+                "products_to_show": 4,
+                "show_vendor": false,
+                "show_navigation": true,
+                "show_view_all": true,
+                "view_all_text": "View All Products"
+            }
+        },
+        "why-choose-us": {
+            "type": "why-choose-us",
+            "blocks": {
+                "feature-1": {
+                    "type": "feature",
+                    "settings": {
+                        "icon": "quality",
+                        "title": "Quality Guaranteed",
+                        "description": "All our products are made with premium materials and built to last."
+                    }
+                },
+                "feature-2": {
+                    "type": "feature",
+                    "settings": {
+                        "icon": "delivery",
+                        "title": "Free Delivery",
+                        "description": "Enjoy free shipping on all orders above ₦50,000 nationwide."
+                    }
+                },
+                "feature-3": {
+                    "type": "feature",
+                    "settings": {
+                        "icon": "support",
+                        "title": "24/7 Support",
+                        "description": "Our dedicated support team is always ready to help you."
+                    }
+                },
+                "feature-4": {
+                    "type": "feature",
+                    "settings": {
+                        "icon": "returns",
+                        "title": "Easy Returns",
+                        "description": "Not satisfied? Return within 30 days for a full refund."
+                    }
+                }
+            },
+            "block_order": [
+                "feature-1",
+                "feature-2",
+                "feature-3",
+                "feature-4"
+            ],
+            "settings": {
+                "title": "Why Choose WorkSpaceNG?",
+                "description": "We're committed to providing the best workspace solutions for our customers"
+            }
+        },
+        "testimonials": {
+            "type": "testimonials",
+            "blocks": {
+                "testimonial-1": {
+                    "type": "testimonial",
+                    "settings": {
+                        "name": "Adebayo Johnson",
+                        "role": "CEO, TechStart Lagos",
+                        "rating": 5,
+                        "content": "The ergonomic chair I purchased has completely transformed my work experience. The quality is exceptional and the delivery was prompt."
+                    }
+                },
+                "testimonial-2": {
+                    "type": "testimonial",
+                    "settings": {
+                        "name": "Chioma Okonkwo",
+                        "role": "Freelance Designer",
+                        "rating": 5,
+                        "content": "I've been using their standing desk for 6 months now. It's incredibly sturdy and the customer service is top-notch!"
+                    }
+                },
+                "testimonial-3": {
+                    "type": "testimonial",
+                    "settings": {
+                        "name": "Ibrahim Musa",
+                        "role": "Office Manager, FinCorp",
+                        "rating": 5,
+                        "content": "We furnished our entire office with Ergo Homes products. The team helped us with planning and the installation was seamless."
+                    }
+                }
+            },
+            "block_order": [
+                "testimonial-1",
+                "testimonial-2",
+                "testimonial-3"
+            ],
+            "settings": {
+                "title": "What Our Customers Say",
+                "description": "Read what our satisfied customers have to say about us"
+            }
+        },
+        "about-stats": {
+            "type": "about-stats",
+            "blocks": {
+                "stat-1": {
+                    "type": "stat",
+                    "settings": {
+                        "value": "5+",
+                        "label": "Years Experience"
+                    }
+                },
+                "stat-2": {
+                    "type": "stat",
+                    "settings": {
+                        "value": "36",
+                        "label": "States Covered"
+                    }
+                },
+                "stat-3": {
+                    "type": "stat",
+                    "settings": {
+                        "value": "100%",
+                        "label": "Quality Assured"
+                    }
+                },
+                "stat-4": {
+                    "type": "stat",
+                    "settings": {
+                        "value": "24/7",
+                        "label": "Customer Support"
+                    }
+                }
+            },
+            "block_order": [
+                "stat-1",
+                "stat-2",
+                "stat-3",
+                "stat-4"
+            ],
+            "settings": {
+                "subtitle": "About Us",
+                "title": "Redefining Workspace Solutions in Nigeria",
+                "description": "We are Nigeria's leading provider of premium ergonomic office furniture. Our mission is to help businesses and individuals create comfortable, productive workspaces that inspire excellence.",
+                "badge_value": "5000+",
+                "badge_label": "Satisfied Customers",
+                "button_text": "Learn More About Us"
+            }
+        },
+        "cta-banner": {
+            "type": "cta-banner",
+            "blocks": {
+                "cta-feature-1": {
+                    "type": "feature",
+                    "settings": {
+                        "icon": "location",
+                        "text": "Visit our Showroom"
+                    }
+                },
+                "cta-feature-2": {
+                    "type": "feature",
+                    "settings": {
+                        "icon": "phone",
+                        "text": "Call us now"
+                    }
+                },
+                "cta-feature-3": {
+                    "type": "feature",
+                    "settings": {
+                        "icon": "clock",
+                        "text": "Working Hours"
+                    }
+                }
+            },
+            "block_order": [
+                "cta-feature-1",
+                "cta-feature-2",
+                "cta-feature-3"
+            ],
+            "settings": {
+                "title": "Ready to Transform Your Workspace?",
+                "description": "Get in touch with our team today and let us help you create the perfect workspace for your needs.",
+                "button_text": "Get Started",
+                "button_text_2": "WhatsApp Chat"
+            }
+        }
+    },
+    "order": [
+        "hero-slider",
+        "category-browse",
+        "featured-products",
+        "why-choose-us",
+        "testimonials",
+        "about-stats",
+        "cta-banner"
+    ]
+}
