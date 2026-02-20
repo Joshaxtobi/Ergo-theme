@@ -1,0 +1,2 @@
+# Ergo-theme
+Shopify Theme
